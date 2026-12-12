@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defense Tech × Capital Signals</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111113;
+    --surface-hover: #18181b;
+    --border: #1e1e22;
+    --border-hover: #2a2a30;
+    --text-primary: #e4e4e7;
+    --text-secondary: #71717a;
+    --text-muted: #52525b;
+    --accent: #c8aa6e;
+    --accent-dim: rgba(200, 170, 110, 0.08);
+    --accent-border: rgba(200, 170, 110, 0.15);
+    --tag-bg: #1a1a1f;
+    --tag-text: #8b8b96;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+  }
+
+  .header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .header-meta span {
+    margin-right: 12px;
+  }
+
+  .geo-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .geo-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .feed {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    animation: fadeIn 0.3s ease forwards;
+    opacity: 0;
+  }
+
+  .item:hover {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+
+  .item:hover .item-title {
+    color: #fff;
+  }
+
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+  }
+
+  .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .item-title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text-primary);
+    transition: color 0.15s ease;
+    margin-bottom: 8px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--tag-text);
+    background: var(--tag-bg);
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Notion embed optimization */
+  @media (max-width: 500px) {
+    .container { padding: 16px 12px 32px; }
+    .item { padding: 12px; }
+    .item-title { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-title">Defense Tech × Capital Signals</div>
+    <div class="header-meta">
+      <span>Last 60 days</span>
+      <span>·</span>
+      <span>15 items</span>
+      <span>·</span>
+      <span>updated Dec 12, 05:01 UTC</span>
+    </div>
+    <div class="geo-tags">
+      <span class="geo-tag">UK</span>
+      <span class="geo-tag">EU</span>
+      <span class="geo-tag">US</span>
+      <span class="geo-tag">Ukraine</span>
+    </div>
+  </div>
+
+  <div class="feed">
+    
+        <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPbDZfVmkwR3kxUC0yVlBBVGtIbjd1YnlKY2d5VTJHU3paSThWSWpiQW1obUdmcGk0NTVXU3pmb21rbWZGRzhoUVc1b0J0ZVktZkxrRDNWWGM5T3ROcVZTUW12enFzMk4xQXpZcFlZNC02dUdNUWp0aXBRUkt3NXRSdjEyd3h1cDVzMnZBb2FpYkdUZjFjeHItR2hIWTc5QmpfVmVtbnk2NE41Q2c2WV80cjR6MzBlaEZITWZtNFBZQXFuY25pRFVBVTRReERFWFVqS1E?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.0s">
+            <div class="item-header">
+                <span class="source">Reuters</span>
+                <span class="date">6h ago</span>
+            </div>
+            <h3 class="item-title">AI targeting by Russian drones puts Ukrainians in greater peril, experts warn - Reuters</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Ukraine</span><span class="tag">AI / Autonomy</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPRGJVa1pjaEJqeWRsREFtZ1R0aWdlOHVCcnpYTUlvN1h3NGFlU1FHUW04YWVnVURNdm02M2RtN09RRzRBdW9KdVY5Z0RmcHN1RG9aVnlhZDktSlN0TS1zUl9oZnB5UDhxc2Q1S2g5c2h1RnVubzlVNFlCN2pGalZ2ajFWV1ZiNERheWFaMmI3SFE3dnU2a1lzbg?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.04s">
+            <div class="item-header">
+                <span class="source">Crunchbase News</span>
+                <span class="date">10h ago</span>
+            </div>
+            <h3 class="item-title">The Week’s 10 Biggest Funding Rounds: AI, Space And Defense Tech Lead The Lineup - Crunchbase News</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">Space</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxPWFN5Wm4waFlLa1psRFR6X3FRaTZUU0M2WEJHbHl2aWR5Y2laeUZXNFFiTlptdG9TYncyVG9qOV9xMnFSZEhFanBTaXVWUmZwenpYZXBRdWJEMWkxMDFMTXF2S3h3THpwal9QUHFINXU1TkNDdFdoMktJaWlTczV5T0JkaDdTQ3E3ZERxNzg2bTRBT3c?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.08s">
+            <div class="item-header">
+                <span class="source">Dronelife</span>
+                <span class="date">13h ago</span>
+            </div>
+            <h3 class="item-title">From Military Logistics to Wildfire Response: Autonomous Black Hawks Take on Firefighting - Dronelife</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Regulation</span><span class="tag">AI / Autonomy</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNa2dVRFMxNU55TG42T3ZjYkgwYkx6bEVLZjFhMS1adm82VWxIU1FHX19ScThNUVltRnZRZVFlRVMybHJDTEhBN2FFN0VyZ2ZoaTlaeVZKU0tvMW93akJ1VFVNakpVTHZpNjRCVDZ3SFNPcVVhMGN0dnhXN3pNV1Z3Rw?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.12s">
+            <div class="item-header">
+                <span class="source">The Defense Post</span>
+                <span class="date">18h ago</span>
+            </div>
+            <h3 class="item-title">Germany Hires Startups to Build Satellites That Can Disrupt Spacecraft - The Defense Post</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">Space</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxNLTB2SEJKaVg4bzBqRGVVRUdYa2RpMXZWbkYyOUVnM2l0M1BRZnRQaUVwbzhKZk5rdDgyQTVHeEhCUV9oOEdfSVBSRUFjNlRZYmppOWRWLWhKdjRyQkVxVXF0T2o5VWxTQWFUdUpyS0NkeXBGclZfWEpNcXEtVWJ1MndmMzJzRTNnc19hUTc5UnItTTNNWHFRRHNTRlpoZnRzdHNiYlRpNDB4NVJGT1RSNmoxV0c5WTh4Vnl4QVNYdG5DazlBdnZvOWdzenRRTlVRQUdVbWVldw?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.16s">
+            <div class="item-header">
+                <span class="source">Military Aerospace</span>
+                <span class="date">18h ago</span>
+            </div>
+            <h3 class="item-title">Exia Labs selected for NATO program to advance AI-enabled counter-UAS technology - Military Aerospace</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Investment</span><span class="tag">EU Policy</span><span class="tag">Regulation</span><span class="tag">Space</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPSmdROUU4MWFseFJMVnBLaVJCalA2UVF4NzlJdkNBLUtrSTI5aDlDM1g4aE1uQ0dsclM1c081clVGRlN3YlhuckQ5bUJRdlNLWDg3X0lBN3NMeUthQ1Bscl9QdF9GYXN6ZVpUazZQX1FWQkJVX1FUM1c4WFR3SHlwMFExVy1nUk9vb3FTa0kxRTV5aFY2NW5WV3ZKSQ?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.2s">
+            <div class="item-header">
+                <span class="source">uatv.ua</span>
+                <span class="date">Yesterday</span>
+            </div>
+            <h3 class="item-title">Ukraine Can Outproduce Russia in FPV Drones With Political Will and Funding - uatv.ua</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Investment</span><span class="tag">Ukraine</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNMnJVQURQUHZnNVl4dHY4eUh6ZmVIMkotMnpxaE5LNlJjbHZhR20xYUdlYTFBekk4RU9EdEJFRkpWLXNZVG5EWmFpd2pZTEw0Wno1OF9CVUZMT0MzM1d4ZGY5RkxUOGYyNlBJYkVHTTNZQnFlRE1PbXVFckFDcEV2UHJYQjN4UjhSX3pJNk44Z0UzbnJtNWI5aFltRzJFNERRMU1HZHBJdw?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.24s">
+            <div class="item-header">
+                <span class="source">Crunchbase News</span>
+                <span class="date">Yesterday</span>
+            </div>
+            <h3 class="item-title">Defense Tech Startup Funding Triples In 2026, Surging Past Last Year’s Record Level - Crunchbase News</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9idm02NERTUzlsWTRyWUhGd01LZVFjV0ZiWU5qQ3ctbDVKQlZST1FyX3diOGluVGZrc1h0RV9nR0RoY3lkNHdibkZyUTNUWkFKU1M1endSWVg3R2FOLURvZlNvOWZmbmFVTl9VU01IRkhHS3FiWWc?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.28s">
+            <div class="item-header">
+                <span class="source">BigGo Finance</span>
+                <span class="date">Yesterday</span>
+            </div>
+            <h3 class="item-title">Valuation Soars to $1.75 Billion as Military Drone Software Maker Auterion Closes $150 Million Funding Round - BigGo Finance</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Investment</span><span class="tag">Regulation</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPVVBvWTFvb2xWbHR1TmNRSV9SUVlBdnRDWS1XczJYVUxlT2hXQUpjUkpGWWxSMHNIQXd6ZW44ZDNtWGRabThrMzQtVkJ6bjlKWmNZUVM4VEhJcVJ3NVpZcmFkVGNXa3VScGdEcExoM0V2ZVN1eEh4bmE5ODJwVkNGZ3Q1UHZ3b05kb1VGMUVpQkRwcGUtbkpnd3hrQTNZa0VBZWJHblMtcFcyTUhGSlI5YmdodlFsMk84LWtES0R3?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.32s">
+            <div class="item-header">
+                <span class="source">Bloomberg</span>
+                <span class="date">2d ago</span>
+            </div>
+            <h3 class="item-title">True Anomaly Moves Toward Autonomous Military Satellites - Bloomberg</h3>
+            <div class="tags"><span class="tag">US</span><span class="tag">Regulation</span><span class="tag">AI / Autonomy</span><span class="tag">Space</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxOV1luVTNJdkFUZWNJYTc2Q2sxVWN1TGZ3WkhvajZiVGhLN2tiQ2VfNHNaYkJUdXN6eTJjWnJxN0kxOE5GaHNLWlJ1Wm90VUVnNVVDYlJwX3k5VHYyM0Z0bzBNR3BYVFBqX3ZJS19Ya3pJSzdRNWd0OHdlQURiTUtsX2ZYdjNSRVhJLWx4LU5ZMklOVms1dVB6ZzFpakI3QnlrdkNDRUQ1NlFQd25sSm5yZ19uOGFQbWxoekJXaU1uT2lhbnlldUJPVGZYNElIVWxmZHhfQ05BSjB6RUxRUXpTQzAtNno3SVRGM0E?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.36s">
+            <div class="item-header">
+                <span class="source">Zona Militar</span>
+                <span class="date">2d ago</span>
+            </div>
+            <h3 class="item-title">Despite sanctions, Ukraine reveals that Russia manufactures its Molniya drones using Chinese and U.S. technology - Zona Militar</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Ukraine</span><span class="tag">Regulation</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxOUWlDOTBpNkZSeU5QbkhPbUdmb1NhblZ1dUNpZ0ZnS0JDdzJGVDkzVUdhbThYYmRCeTRndTExSFdwVXdsMUpFZ0c5SW9Templel94OG5kMm04RERSZkdRczJXTlptOVpiUUZtcl9xUGdUWERXVDNpYUFsdjVWdnl4MjVtOXJWdkdRM3hNNlVGU0RNWk5HRGJlZzlwTE5LMmxkNTVjdDAzbm1PQjVuYlhyejQ5TTV2RXNyNEh5ei1zSGpMQnNHejd2Q2pYZFNzUQ?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.4s">
+            <div class="item-header">
+                <span class="source">GeekWire</span>
+                <span class="date">3d ago</span>
+            </div>
+            <h3 class="item-title">Overland AI raises $360M to hit $1.5B valuation as it plans new factory for autonomous military vehicles - GeekWire</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">US</span><span class="tag">Regulation</span><span class="tag">AI / Autonomy</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxNNlRrdE4wNE9kdVRYV1FJb2Z3N21iOTloUy16UjBZLUtWSlRRZE1MM1NtS0hFRlhMWDJ6VWZsYUNOdW1xaGlydjdxVFYtWnMwVkdDSzdubUx4ZkNYdWJndG93Mm9qbkdmSTI5TW5yYkxybVJtN1NNUmZ5eXo3RkhsZXgtZloxV3Jyb0czMHJPLWdYT0szNENHTjhKeE5pTE9VLWViY2JJXzBZRGc2SzVuNVQxMl9yeGJjM0NLTVN0R1BpckFX?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.44s">
+            <div class="item-header">
+                <span class="source">AI Insider</span>
+                <span class="date">3d ago</span>
+            </div>
+            <h3 class="item-title">Overland AI Raises $360M Series B to Expand Military Autonomous Ground Vehicle Production - AI Insider</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">Regulation</span><span class="tag">AI / Autonomy</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFAybmN0WWpEQWlPZlEyelBOZ3dnOGJYYkd0X0Q1NUdvR294M05FMVlWcnFuSl9xaG16X25QbG05UFlKV3k0TGUyd1JVQQ?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.48s">
+            <div class="item-header">
+                <span class="source">Kyiv Post</span>
+                <span class="date">3d ago</span>
+            </div>
+            <h3 class="item-title">Green Flag Ventures Launches €100M Fund II With Focus on Ukraine-Tested Defense Tech - Kyiv Post</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">Ukraine</span><span class="tag">Space</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOb2FYUUNleGFGdVU5a3dTd2NiQktSR1lkX0o2QlFOdVJIa3lKMzlUd2dBd0hRVEZIVFVmaTZiRXVzLURtQ0dVRkZWVHl5ck8yLXhDQjF4akEyd3Jkbmc4NFJKQ2ZQY1F5NmpQc21rOHMxWTlISC1yZWVDRTlXLVJVdnJ4bFVlOTFvbjUxNzk1cmtyd3hQTnpUU3pFWktQaE8ya3A0VEVQc2R4VmVfQkhfOW9IZkw?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.52s">
+            <div class="item-header">
+                <span class="source">Bloomberg</span>
+                <span class="date">1w ago</span>
+            </div>
+            <h3 class="item-title">Ukraine’s Ex Defense Chief Plans to Raise $1 Billion for Startup - Bloomberg</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">Ukraine</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE9DSlVJUEIxYlAxZDZIOEFoT0RpTXYyOW1FbTVwdzZHTjNzak8zM21PTjZHLVFHMlA3UlpFSWhvY1ozUVhyQ0hFN0h5UQ?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.56s">
+            <div class="item-header">
+                <span class="source">Kyiv Post</span>
+                <span class="date">2w ago</span>
+            </div>
+            <h3 class="item-title">British-Ukrainian Defense Tech Startup Pai Defence Raises $5M for Drone Detection System - Kyiv Post</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Investment</span><span class="tag">Ukraine</span><span class="tag">UK</span><span class="tag">Startup</span></div>
+        </a>
+  </div>
+</div>
+</body>
+</html>
