@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defense Tech × Capital Signals</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111113;
+    --surface-hover: #18181b;
+    --border: #1e1e22;
+    --border-hover: #2a2a30;
+    --text-primary: #e4e4e7;
+    --text-secondary: #71717a;
+    --text-muted: #52525b;
+    --accent: #c8aa6e;
+    --accent-dim: rgba(200, 170, 110, 0.08);
+    --accent-border: rgba(200, 170, 110, 0.15);
+    --tag-bg: #1a1a1f;
+    --tag-text: #8b8b96;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+  }
+
+  .header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .header-meta span {
+    margin-right: 12px;
+  }
+
+  .geo-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .geo-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .feed {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    animation: fadeIn 0.3s ease forwards;
+    opacity: 0;
+  }
+
+  .item:hover {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+
+  .item:hover .item-title {
+    color: #fff;
+  }
+
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+  }
+
+  .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .item-title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text-primary);
+    transition: color 0.15s ease;
+    margin-bottom: 8px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--tag-text);
+    background: var(--tag-bg);
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Notion embed optimization */
+  @media (max-width: 500px) {
+    .container { padding: 16px 12px 32px; }
+    .item { padding: 12px; }
+    .item-title { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-title">Defense Tech × Capital Signals</div>
+    <div class="header-meta">
+      <span>Last 60 days</span>
+      <span>·</span>
+      <span>15 items</span>
+      <span>·</span>
+      <span>updated Dec 26, 21:21 UTC</span>
+    </div>
+    <div class="geo-tags">
+      <span class="geo-tag">UK</span>
+      <span class="geo-tag">EU</span>
+      <span class="geo-tag">US</span>
+      <span class="geo-tag">Ukraine</span>
+    </div>
+  </div>
+
+  <div class="feed">
+    
+        <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYzJRYVpuV3dVSmJHVzdiMFQ4TWVnd3lfMjhCektPVlh3cm5vakVCbHNBYmZ2T1ZLSlkya1o4ZF9lVFJzQXBJMzNseDhFMEx1Q2Z5eDRWcUc5aVktRHhfY3VpTVZwRUdPR1hTY1lfTkpOOGtleXVDZ1VObHZPZVBiTmRDZ3l0MlVMR1VSNkRrcHQ3RVF1bDF0T1NWUUtEUFU4VkRJXzVuUjR2bEpwSjRoY3l5bGpUblg1WTFB?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.0s">
+            <div class="item-header">
+                <span class="source">The Defense Post</span>
+                <span class="date">9h ago</span>
+            </div>
+            <h3 class="item-title">Congress Clears AI Chip Curbs Barring Top Processors From Chinese Military Firms - The Defense Post</h3>
+            <div class="tags"><span class="tag">US</span><span class="tag">Regulation</span><span class="tag">AI / Autonomy</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFB5UUw4ajJTcHQwTTZtaExOMUJNY2NJTVpqc19fVXVJY0ZPblluM2JTWGwtR1U3U2EzYk9leFdxRWJNMW43aUdkS0ZhZ0paVDRGdVVHaXVob2liQm9UbjNBdWRrcEdDNGZXdlFsVG9vNDFKcDEyZUE?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.04s">
+            <div class="item-header">
+                <span class="source">BigGo Finance</span>
+                <span class="date">Yesterday</span>
+            </div>
+            <h3 class="item-title">Defense AI Startup Newtype Industries Raises Pre-Series A, Establishes Finland Base to Target US and European Markets - BigGo Finance</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">EU Policy</span><span class="tag">AI / Autonomy</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQUUZFRTdhMDczazZDWWphZGhsLVVFYnE5WlhVdXdLN2Y5d1lnUU90QXhMU1RjM0JONEszQjF2MmRTQmRoZ2pJVTJRX29oVmxkeXEtVHlPd1E3V0tycVplbjFKcmpoWEItMXZ5ZEtqY0gtNURlLXdjbEU3UFVjM2RFckdnM1dnaFlwbl9uY2RObWZaSG9NWktULTB4aVhsakk4Y3c?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.08s">
+            <div class="item-header">
+                <span class="source">Seoul Economic Daily</span>
+                <span class="date">Yesterday</span>
+            </div>
+            <h3 class="item-title">Defense AI Startup Newtype Industries Raises Pre-Series A Funding - Seoul Economic Daily</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">AI / Autonomy</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFA5VVBhT21nN2paU2lsNHQ5QV9MN3UxVENLaGhzbERObUs2R3JGR21RaHlCbktTMG1VenBRbUZ0ZHlPZjlJZ19MT2NCOWpaTWV1UzNyUVpsZVNKTzg?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.12s">
+            <div class="item-header">
+                <span class="source">BBC</span>
+                <span class="date">2d ago</span>
+            </div>
+            <h3 class="item-title">Musk&#x27;s SpaceX says it restricted satellite speeds in Ukraine over drone warfare - BBC</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Investment</span><span class="tag">Ukraine</span><span class="tag">Space</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFBVYzVaVzk2REtGZ1pDWkVXTEotRDZCeGdHNF9WRUJlczRGcE9tQU4zZ2c3TzZKRmc4Y2lFYTM2M3lUUVRBTkVJcXMyUFBfaUhKR1FV?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.16s">
+            <div class="item-header">
+                <span class="source">Wowtale</span>
+                <span class="date">2d ago</span>
+            </div>
+            <h3 class="item-title">Defense AI Startup NewType Industries Raises Pre-SeriesA Funding from Strong Ventures - Wowtale</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">AI / Autonomy</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNNWR1Z1pyRkc5VDdJTWpaX085QlJWMTN5a1FabXFZRGYtTzZPaXpPbzlMdWNBbTV4Yml0RmVYUFFmdTQ1eV9qQlNwYk5jUVJXUFNiRXR5RVo0ZDREaTZ4cWV0bHhYNDFYOTU1SzkyRVdmNmFsd3pfRlhDbVRmSXZVYjZ4ZWxFZ21zQ3V2bnhnU3dvOGxDX0otTC1Dclk5cU5ya0ItdU1NZTFTOERJUU9HS05jeVVVUQ?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.2s">
+            <div class="item-header">
+                <span class="source">Yeni Safak English</span>
+                <span class="date">2d ago</span>
+            </div>
+            <h3 class="item-title">SpaceX imposed Starlink speed limits in Ukraine over possible drone use | Technology News - Yeni Safak English</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Investment</span><span class="tag">Ukraine</span><span class="tag">Space</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNS2FyQ0k4LWk3Z2RqRmlFZDRTek50SWZHUkVBYUZROUl2Z291Tmk1bHp2R2VheV9fZGFHWUF4bWd2NE5QcUZqZEVtZkVlQTltb2p5MG5xNkxPWG5zU3VYQjZPYjhXM25MdXNjMkdGWmhnaHB3ZWc4cE02Z3U2dDZoRzJBWnFxbWNLMUFTdzdaOVUzMUJ2Z3NkeWFPT0s5eVA5ekVja1p4YzRJV2d6MlE?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.24s">
+            <div class="item-header">
+                <span class="source">Bloomberg.com</span>
+                <span class="date">2d ago</span>
+            </div>
+            <h3 class="item-title">SpaceX Acknowledges Slowing Starlink Over Ukraine Drone Use - Bloomberg.com</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Investment</span><span class="tag">Ukraine</span><span class="tag">Space</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMihAJBVV95cUxQWUJwaEdQZUpFUEMwdkxpZXU3d05XdDBIMUhlTk4wekVMRHR3UGgyckxmR2JId2w3b3IxMjBnRkJsYUF6bjN0T0xBcm1OdUFJTE4xWG8xd25UU3hBajVycnFhbFZlS1BQRWdObWRkZ2p5R2U5OTc1SmZNczQ0VE5FYjA3RC1xYnVSNzJVelpRLUhEWTdNR3NRczdEam1JTzJiQ1A3cTdrTzZFYjZ4NFBiT3VkS1BlUnRlT2pQejI2SDAtcmk1cWxCOExHcGY0LThxVG9rUDdXSGpUSllsS1d6QlB6Q0xTMTR3SlBjX2IydWJqU3pMOWo1LXhKMkVXZDBDeGNSXw?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.28s">
+            <div class="item-header">
+                <span class="source">Zona Militar</span>
+                <span class="date">3d ago</span>
+            </div>
+            <h3 class="item-title">Ukraine received another €8.4 billion from the European Union for its defense and is allocating nearly 60% of the funding to drones - Zona Militar</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Investment</span><span class="tag">Ukraine</span><span class="tag">EU Policy</span><span class="tag">Regulation</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFA1RG1PdXlRNHhiLVpKZVZuTElkYmdyTVBWWVJibl8tWTdQdS05UEQ1QXljdVB5UVFVcmJienczVUIycWNVSnBqUFk2d0pIQmFJeVoxRjZPRWRNRU9wU0NOcnBCcTZVT3J0Yk1RNENaakdFMHZicjRWZFFidw?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.32s">
+            <div class="item-header">
+                <span class="source">The Defense Post</span>
+                <span class="date">3d ago</span>
+            </div>
+            <h3 class="item-title">NATO Selects Swedish Acoustic Drone Detection Startup Monava for 2027 Program - The Defense Post</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">EU Policy</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNWnZsNEl1VTFMTC16aFFnZ1JWaHRpbW53ZlBGU18xcFJfSUNzSHc5NjJ2N2EwTEJPY3RYSUZzcUlrNXlIR0VxQWdlaG45cEt6Wm1TT2NPdFozWTVreUdEM0JoRF8wVVdQZ0hybjdOUWpoR012Y0pLZlJIaWpvbE15UW53cVNndTlFWVVvX0V6cWtCN2Q4UmFOWVVSY2dyeDhvdWFNVDFLcU1SNVRpSjZ5RnVzb1huNE5ydndwNWpVMjlVYnlfeHprTg?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.36s">
+            <div class="item-header">
+                <span class="source">EU-Startups</span>
+                <span class="date">5d ago</span>
+            </div>
+            <h3 class="item-title">UK Gov taps DefenceTech startup Valarian to unlock secure military data-sharing with Ukraine - EU-Startups</h3>
+            <div class="tags"><span class="tag">Ukraine</span><span class="tag">UK</span><span class="tag">Regulation</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPSklzUlY0LW1FZnBlOFFjXzVyaXBsRlVjU3o3OWVQRlQzTjdMNThyeTI5clUzVW1WRHlSakRISFFzNzNPLUVPWXBDU3JmbHB4bURvbnRJUWVneDlsX3YzUTZic3hOSHdQNnRUV2dvdjhER0ZZZVhsTE1nX2tfeVhyUDVEd3E4emczSExqNUtCc05GaHlNSE84?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.4s">
+            <div class="item-header">
+                <span class="source">MLQ.ai</span>
+                <span class="date">6d ago</span>
+            </div>
+            <h3 class="item-title">UK picks London startup Valarian for AI data system shared with Ukraine - MLQ.ai</h3>
+            <div class="tags"><span class="tag">Ukraine</span><span class="tag">UK</span><span class="tag">AI / Autonomy</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9tQzBNT0JoUERIN19PLVdOT2k4UUQ2YnVrLWxwU3BkVS1iVGNkaUhnZ0NVUWRoemRoeU9zN1JWelBuOW5sSzdrUTRMc1o2TGdaOWgtckttZzFxMmMxTG9HTlhXQ2pwb1o2YWZockZPTFlFSDR0cGRvMDBtRQ?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.44s">
+            <div class="item-header">
+                <span class="source">Мілітарний</span>
+                <span class="date">1w ago</span>
+            </div>
+            <h3 class="item-title">Ukraine and EU Expand Drone Deal &amp; Launch Strategic Defense Industry Partnership - Мілітарний</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Ukraine</span><span class="tag">EU Policy</span><span class="tag">Space</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNUTkyblZaTHV4WkFiTTRMMnBYLUR0eEVsM09oM2txbE9Gc21wdl9qUTJwZFVKa2pFX3JUZGM2UlRvN1N6OFZ6SXZjRkJRTFN1RmI2SENoMlVHckxpUEFYN2k2eURZVU50TWpxS0VaRFRGSGZqMkk4Mk0wbFV3MHFuQ0N5Y0E?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.48s">
+            <div class="item-header">
+                <span class="source">ADS Advance</span>
+                <span class="date">1w ago</span>
+            </div>
+            <h3 class="item-title">New funding boost for UK defence startups as British Business Bank joins NATO investor network - ADS Advance</h3>
+            <div class="tags"><span class="tag">Investment</span><span class="tag">EU Policy</span><span class="tag">UK</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNQ1AtYm5Vdk1SLVdtS3pTQnVBWWtzZ1lPbTduVVRkUEZhNXNHV196VmxDNHdLUWo5eEhZd3ZrMzg3ZkxUQXc3ZnBVblpQbzNaSWl6N2Z4eU5hSGtsQ2VtUkRxQjBwNHFObXhZSDNxWUE4aGVkQ2t2SjRvM0dKMGp6NE54Q1JfX1p2bnfSAY8BQVVfeXFMTnpCMXpTMUpNcWxiMG4yc1NIV1R4RldhVUVKN3E4YWpLc01xWGI0QkhObEVxNTZXaGRPSEZES1E2aFhCdGI4dTJuSHo2QmVub2tQbXVSSlpoUmZ0bTFLQlJnTzNzY3c2OUZvSkQtV3k3TkdBOE9UV1hUcVZ4bUo4d2lTcXpsTEM2ZnBJWlFwVEU?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.52s">
+            <div class="item-header">
+                <span class="source">The Defence Blog</span>
+                <span class="date">1w ago</span>
+            </div>
+            <h3 class="item-title">U.S. startup to build Ukraine’s Vampire drone for Pentagon - The Defence Blog</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Ukraine</span><span class="tag">US</span><span class="tag">Startup</span></div>
+        </a>
+        <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFAzMDRuNURnMkRyaEpJckRiQThiTVdHWGFkcU01YWNiSkdBQW03WVFOVHNfQ3B2TG1sdjYwTDVETDRCbXcxV2M3SUtJNmVnWXNlQXhZNldxR0NOcnF5ZmlacjhHMkVubHhZNlBvTndNSzNOVWdCSElZ?oc=5" target="_blank" rel="noopener" class="item" style="animation-delay: 0.56s">
+            <div class="item-header">
+                <span class="source">The Defense Post</span>
+                <span class="date">2w ago</span>
+            </div>
+            <h3 class="item-title">South Korea Plans Military Overhaul Around AI, Space, Drones - The Defense Post</h3>
+            <div class="tags"><span class="tag">UAV / Drones</span><span class="tag">Investment</span><span class="tag">Regulation</span><span class="tag">Space</span></div>
+        </a>
+  </div>
+</div>
+</body>
+</html>
